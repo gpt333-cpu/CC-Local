@@ -1,0 +1,16 @@
+{
+  "name": "cc-local-marketplace",
+  "owner": {
+    "name": "gpt333-cpu"
+  },
+  "metadata": {
+    "description": "CC Local 工作区插件"
+  },
+  "plugins": [
+    {
+      "name": "cc-local",
+      "source": "./plugins/cc-local",
+      "description": "通过已配对的 CC Local 连接器使用本机或 SSH 工作目录。"
+    }
+  ]
+}

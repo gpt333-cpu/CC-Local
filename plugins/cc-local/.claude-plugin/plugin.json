@@ -1,0 +1,8 @@
+{
+  "name": "cc-local",
+  "version": "1.0.0",
+  "description": "在已配对的 CC Local 中选择本机或 SSH 工作目录，查看文件、构建项目并跟踪任务。",
+  "author": {
+    "name": "gpt333-cpu"
+  }
+}
