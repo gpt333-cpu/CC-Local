@@ -30,4 +30,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/cc-local.zip dist/SHA256SUMS \
             --verify-tag --title "CC Local $GITHUB_REF_NAME" \
-            --notes "通用工作区技能。转发地址由 CC 配对向导按当前账号提供。"
+            --notes "Server directory connector for remote code development."

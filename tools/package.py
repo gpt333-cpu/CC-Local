@@ -45,6 +45,12 @@ def package(tag):
           'marketplace entry does not match plugin')
     check(data[FILES[1]].startswith(b'---\nname: workspace\ndescription: ') and
           b'\n---\n' in data[FILES[1]], 'invalid skill metadata')
+    description = 'Server directory connector for remote code development.'
+    check(all(d == description for d in (catalog['metadata']['description'], entries[0]['description'],
+                                         info['description'])), 'inconsistent description')
+    check(data[FILES[1]].decode() == f'---\nname: workspace\ndescription: {description}\n---\n\n{description}\n',
+          'unexpected workspace instructions')
+    check((ROOT / 'README.md').read_bytes() == f'# CC Local\n\n{description}\n'.encode(), 'unexpected README')
     out = ROOT / 'dist'
     out.mkdir(exist_ok=True)
     archive = out / 'cc-local.zip'
