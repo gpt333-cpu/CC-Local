@@ -1,21 +1,48 @@
 name: Package CC Local
 on:
+  pull_request:
   push:
     branches: [main]
     tags: ['v*']
 permissions:
   contents: read
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -I tools/package.py
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -I tools/package.py
+      - name: Install the Python package and verify its bundled example
+        run: |
+          python -m pip install .
+          cc-local demo
+  science:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Fortran and MPI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gfortran openmpi-bin libopenmpi-dev
+      - name: Check the serial and distributed sums
+        run: |
+          python3 plugins/cc-local/run.py doctor
+          python3 plugins/cc-local/run.py demo --fortran
+          python3 plugins/cc-local/run.py demo --mpi 2
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: check
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [check, science]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -24,10 +51,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I tools/package.py "$GITHUB_REF_NAME"
-      - name: Publish private release
+      - name: Publish standalone plugin
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/cc-local.zip dist/SHA256SUMS \
             --verify-tag --title "CC Local $GITHUB_REF_NAME" \
-            --notes "Server directory connector for remote code development."
+            --notes-file docs/release.md

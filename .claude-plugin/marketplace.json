@@ -4,13 +4,13 @@
     "name": "gpt333-cpu"
   },
   "metadata": {
-    "description": "Server directory connector for remote code development."
+    "description": "Build and run a single Python, C, C++ or Fortran file locally, in WSL or over SSH. Check MPI results against a serial reference."
   },
   "plugins": [
     {
       "name": "cc-local",
       "source": "./plugins/cc-local",
-      "description": "Server directory connector for remote code development."
+      "description": "Build and run a single Python, C, C++ or Fortran file locally, in WSL or over SSH. Check MPI results against a serial reference."
     }
   ]
 }

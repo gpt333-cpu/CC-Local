@@ -1,8 +1,9 @@
 {
   "name": "cc-local",
-  "version": "1.0.1",
-  "description": "Server directory connector for remote code development.",
+  "version": "1.1.0",
+  "description": "Build and run a single Python, C, C++ or Fortran file locally, in WSL or over SSH. Check MPI results against a serial reference.",
   "author": {
     "name": "gpt333-cpu"
-  }
+  },
+  "license": "MIT"
 }
